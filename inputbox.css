@@ -1,0 +1,258 @@
+/* ================================================================
+   inputbox.css — Styling khusus untuk halaman "Tambah Data"
+   (pegawai_tambah, pengunjung_tambah, buku_tambah, peminjaman_tambah)
+   
+   PENJELASAN ALUR LOGIKA:
+   ========================
+   
+   1. KENAPA FILE INI TERPISAH DARI dashboard.css?
+      - Prinsip "Separation of Concerns": setiap file CSS punya tanggung jawab 
+        masing-masing. dashboard.css mengurus layout utama (header, sidebar, tabel),
+        sedangkan inputbox.css khusus mengurus tampilan form input.
+      - Ini memudahkan maintenance: kalau mau ubah tampilan form, cukup buka file ini.
+   
+   2. KENAPA BACKGROUND PUTIH?
+      - Sebelumnya .input-box pakai background-image (gambar), yang bikin teks
+        sulit dibaca dan tampilan tidak konsisten.
+      - Background putih (#FFFFFF) memberikan kontras yang baik dengan teks gelap,
+        sehingga label dan input lebih mudah dibaca (prinsip readability).
+   
+   3. KENAPA ADA ANIMASI fade-in?
+      - Agar konsisten dengan elemen card di atasnya yang sudah pakai animasi.
+      - Animasi "muncul dari bawah + blur → jelas" memberi kesan halaman hidup
+        dan profesional (prinsip progressive disclosure).
+      - animation-delay: 0.2s membuat input-box muncul SETELAH card, sehingga
+        ada efek "bertahap" yang enak dilihat (staggered animation).
+   
+   4. KENAPA SETIAP ANAK FORM (label, input, button) JUGA DAPAT ANIMASI?
+      - Ini disebut "staggered animation" — setiap elemen muncul satu per satu
+        dengan delay yang bertambah (0.1s, 0.2s, 0.3s, dst).
+      - Efeknya: user merasa setiap field "menyambut" mereka secara berurutan,
+        bukan langsung muncul semua sekaligus.
+   
+   5. KENAPA PAKAI border-radius DAN box-shadow?
+      - border-radius membuat sudut melengkung (modern look, bukan kotak kaku).
+      - box-shadow memberikan efek "melayang" (elevation), membuat form terasa
+        seperti kartu yang terpisah dari background.
+   
+   6. KENAPA INPUT FIELD PUNYA EFEK focus?
+      - Saat user klik input, border berubah warna dan ada glow effect.
+      - Ini memberi feedback visual ke user: "kamu sedang mengetik di sini."
+      - Prinsip UX: user harus selalu tahu di mana mereka berada (focus indicator).
+   ================================================================ */
+
+/* ===== CONTAINER FORM (div.input-box) ===== */
+/*
+   Override style dari dashboard.css yang hanya punya display:flex dan gap.
+   Di sini kita tambahkan:
+   - Background putih agar bersih
+   - Padding agar konten tidak menempel ke tepi
+   - Border-radius agar sudut melengkung seperti card di atasnya
+   - Box-shadow agar terlihat "melayang"
+   - Animasi fade-in dengan delay agar muncul setelah card
+*/
+.input-box {
+    background-color: #FFFFFF;
+    padding: 35px 40px;
+    border-radius: 19px;
+    box-shadow: 0 1px 3px rgb(13, 8, 90);
+
+    /* Animasi kemunculan — sama seperti .card tapi dengan delay */
+    opacity: 0;
+    filter: blur(5px);
+    transform: scale(0.8) translateY(30px);
+    animation: inputbox-fade-in 1s ease-out forwards;
+    animation-delay: 0.2s; /* Muncul 0.2 detik SETELAH card */
+}
+
+/* ===== FORM LAYOUT (form.adadeh) ===== */
+/*
+   Form menggunakan flexbox column agar label dan input tersusun vertikal.
+   Gap 18px memberikan jarak antar field yang nyaman untuk mata.
+*/
+.input-box .adadeh {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* ===== LABEL STYLING ===== */
+/*
+   Label dibuat lebih menonjol dengan:
+   - font-weight 600 (semi-bold) agar terlihat sebagai "judul" dari input
+   - Warna hijau tua (#0c4b3b) yang konsisten dengan tema E-Library
+   - font-size 15px yang tidak terlalu besar tapi tetap terbaca
+*/
+.input-box label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0c4b3b;
+    letter-spacing: 0.3px;
+}
+
+/* ===== INPUT FIELD STYLING ===== */
+/*
+   Setiap input field di-style agar terlihat modern:
+   - Background #f8fffe (putih kehijauan sangat lembut) agar tidak flat putih polos
+   - Border tipis 1.5px warna hijau senada tema
+   - Padding 12px agar teks di dalam input tidak terlalu mepet ke tepi
+   - Transition 0.3s agar perubahan warna saat focus terasa smooth
+*/
+.input-box input,
+.input-box select {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-family: "Inter", sans-serif;
+    color: #1a3c34;
+    background-color: #f8fffe;
+    border: 1.5px solid #b2dfdb;
+    border-radius: 12px;
+    outline: none;
+    box-shadow: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/*
+   EFEK FOCUS:
+   Saat user mengklik input, kita ubah:
+   - Border jadi lebih tebal dan berwarna hijau (#1B9C85)
+   - Box-shadow memberikan efek glow hijau di sekeliling input
+   - Ini penting untuk accessibility — user tahu field mana yang aktif
+*/
+.input-box input:focus,
+.input-box select:focus {
+    border-color: #1B9C85;
+    box-shadow: 0 0 0 3px rgba(27, 156, 133, 0.15);
+}
+
+/* Placeholder text dibuat lebih pudar agar tidak dikira teks yang sudah diisi */
+.input-box input::placeholder {
+    color: #9cbfb8;
+    font-weight: 400;
+}
+
+/* ===== BUTTON SIMPAN (button.btun) ===== */
+/*
+   Tombol dibuat full-width dan berwarna hijau agar jadi focal point form.
+   Kenapa full-width? Karena di mobile, tombol kecil sulit di-tap.
+   Kenapa warna hijau solid? Karena ini adalah CTA (Call To Action) —
+   tombol paling penting di halaman ini.
+*/
+.input-box .btun {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: "Inter", sans-serif;
+    color: #ffffff;
+    background-color: #1B9C85;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    margin-top: 8px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+/*
+   Efek hover: tombol sedikit terangkat (translateY -2px) dan ada bayangan.
+   Ini memberi kesan tombol bisa "ditekan" (affordance).
+*/
+.input-box .btun:hover {
+    background-color: #11998E;
+    box-shadow: 0 4px 15px rgba(17, 153, 142, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Efek saat tombol ditekan: kembali ke posisi semula */
+.input-box .btun:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(17, 153, 142, 0.3);
+}
+
+/* ===== STAGGERED ANIMATION UNTUK ANAK-ANAK FORM ===== */
+/*
+   Setiap pasangan label+input muncul satu per satu.
+   Caranya: kita target setiap "child" dari .adadeh form menggunakan
+   :nth-child() selector, lalu beri animation-delay yang bertambah.
+   
+   Hasilnya: field pertama muncul duluan, lalu field kedua, ketiga, dst.
+   Efek ini disebut "staggered animation" dan sangat populer di UI modern.
+*/
+.input-box .adadeh > * {
+    opacity: 0;
+    transform: translateY(15px);
+    animation: inputbox-child-fade 0.6s ease-out forwards;
+}
+
+/* Delay bertahap: setiap elemen muncul 0.08 detik setelah yang sebelumnya */
+.input-box .adadeh > *:nth-child(1)  { animation-delay: 0.3s; }
+.input-box .adadeh > *:nth-child(2)  { animation-delay: 0.38s; }
+.input-box .adadeh > *:nth-child(3)  { animation-delay: 0.46s; }
+.input-box .adadeh > *:nth-child(4)  { animation-delay: 0.54s; }
+.input-box .adadeh > *:nth-child(5)  { animation-delay: 0.62s; }
+.input-box .adadeh > *:nth-child(6)  { animation-delay: 0.70s; }
+.input-box .adadeh > *:nth-child(7)  { animation-delay: 0.78s; }
+.input-box .adadeh > *:nth-child(8)  { animation-delay: 0.86s; }
+.input-box .adadeh > *:nth-child(9)  { animation-delay: 0.94s; }
+.input-box .adadeh > *:nth-child(10) { animation-delay: 1.02s; }
+.input-box .adadeh > *:nth-child(11) { animation-delay: 1.10s; }
+.input-box .adadeh > *:nth-child(12) { animation-delay: 1.18s; }
+.input-box .adadeh > *:nth-child(13) { animation-delay: 1.26s; }
+.input-box .adadeh > *:nth-child(14) { animation-delay: 1.34s; }
+.input-box .adadeh > *:nth-child(15) { animation-delay: 1.42s; }
+.input-box .adadeh > *:nth-child(16) { animation-delay: 1.50s; }
+
+/* ===== KEYFRAME ANIMATIONS ===== */
+
+/*
+   Animasi untuk container .input-box:
+   Sama persis dengan animasi .card di dashboard.css agar konsisten.
+   Mulai dari: kecil (scale 0.8), blur, transparan, geser ke bawah
+   Berakhir di: ukuran normal, jelas, terlihat, posisi asli
+*/
+@keyframes inputbox-fade-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(30px);
+        filter: blur(5px);
+    }
+    60% {
+        opacity: 1;
+        transform: scale(1.03) translateY(0);
+        filter: blur(0px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+    }
+}
+
+/*
+   Animasi untuk setiap anak form (label, input, button):
+   Lebih sederhana — hanya geser ke atas + fade in.
+   Tidak pakai scale/blur karena elemen kecil tidak perlu efek seberat itu.
+*/
+@keyframes inputbox-child-fade {
+    0% {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE — MOBILE ===== */
+/*
+   Di layar kecil (< 768px), padding dikurangi agar form tidak terlalu sempit.
+*/
+@media (max-width: 768px) {
+    .input-box {
+        padding: 24px 20px;
+        border-radius: 14px;
+    }
+}
