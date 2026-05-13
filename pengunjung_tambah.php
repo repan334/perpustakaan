@@ -55,6 +55,13 @@
                 <label>Informasi Waktu</label>
                 <input type="datetime-local" id="informasiwaktu" name="informasiwaktu" required><br>
 
+                <label>Level</label>
+                <select id="level" name="level" required>
+                    <option value="Peminjam" selected>Peminjam</option>
+                    <option value="Pegawai">Pegawai</option>
+                    <option value="Admin">Admin</option>
+                </select><br>
+
                 <button class="btun" type="submit">Simpan</button><br>
                 </form>
 

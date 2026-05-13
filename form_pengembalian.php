@@ -359,7 +359,7 @@ $result_pinjam = mysqli_query($koneksi, $query_pinjam);
 
     <header>
         E-Library
-        <li><a href="logout.php" class="out">Logout</a></li>
+        <li><a href="index.php" class="out">Logout</a></li>
     </header>
 
     <div class="double">

@@ -80,7 +80,7 @@ if (isset($_SESSION['error'])) {
                         type="text"
                         name="username"
                         id="username"
-                        placeholder="Username"
+                        placeholder="Username/NISN/NIP"
                         required
                         autocomplete="username"
                         class="form-input"
@@ -142,6 +142,7 @@ if (isset($_SESSION['error'])) {
             <div class="card-footer">
                 <div class="divider"><span>Sistem Manajemen Perpustakaan</span></div>
                 <p class="footer-text">© 2026 Perpus Repan · Semua hak dilindungi</p>
+                <p class="footer-text">Belum punya akun? <a href="registrasi.php" style="color: var(--teal-primary);">Daftar sekarang</a></p>
             </div>
 
             <!-- Corner decorations -->

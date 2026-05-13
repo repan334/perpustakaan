@@ -1,6 +1,6 @@
 <?php
 session_start();
-if (!isset($_SESSION['Login']) || $_SESSION['Login'] !== true || !in_array($_SESSION['Level'], ['Petugas'])) {
+if (!isset($_SESSION['Login']) || $_SESSION['Login'] !== true || !in_array($_SESSION['Level'], ['Pegawai'])) {
     header("Location: index.php");
     exit;
 }

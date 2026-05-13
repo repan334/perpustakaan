@@ -7,6 +7,16 @@
     font-family: "Inter", sans-serif;
 }
 
+/* Sembunyikan scrollbar untuk semua browser */
+* {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE dan Edge */
+}
+
+*::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
 :root {
     --primary-color: #26a69a; 
     --bg-color: #e0f2f1;
@@ -16,6 +26,7 @@
 body {
     display: flex;
     flex-direction: column;
+    overflow-x: hidden;
 }
 
 header {
@@ -50,14 +61,20 @@ aside {
     height: 180vh;
     text-align: center;
     letter-spacing: 1px;
-    overflow: auto;
+    overflow: hidden;
 }
 
 main {
     background-color: #E0F7F4;
-    padding: 30px;
+    padding: 20px;
     width: 100%;
     margin-top: 70px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+h1 {
+    color: #1B9C85;
 }
 
 ul, li, a {
@@ -115,7 +132,7 @@ a:hover {
     padding: 20px 24px;
     border-radius: 19px;
     background-color: #FFFFFF;
-    margin-bottom: 20px;
+    margin: 0 10px 20px 10px;
     box-shadow: 0 1px 3px rgb(13, 8, 90);
     text-align: center;
     opacity: 0;
@@ -203,7 +220,7 @@ a:hover {
 
 h3 {
     text-align: center;
-    margin: 0 0 10px;
+    margin: 0 10px 10px 10px;
     opacity: 0;
     transform: translateX(-120px);
     animation: kedua 1.2s ease-out forwards;
@@ -225,11 +242,18 @@ h3 {
     opacity: 1;
 }
 
+wrapper {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    padding: 0 10px;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
-    height: 30%;
-    margin-top: 20px;
+    min-height: 200px;
+    margin: 20px auto;
     background-color: #FFFFFF;
     text-align: center;
     opacity: 0;
@@ -237,7 +261,9 @@ table {
     animation-delay: .3s;
     filter: blur(5px);
     transform: scale(0.8) translateY(30px);
-    border-radius: 30px;
+    border-radius: 13px;
+    overflow: hidden;
+    max-width: calc(100% - 20px);
 }
 
 .edit {
@@ -257,8 +283,11 @@ table {
 }
 
 thead {
-    background-color: variable(--primary-color);
+    background-color: #1B9C85;
     color: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
 .head {
@@ -267,25 +296,66 @@ thead {
 
 th {
     background-color: #1B9C85;
+    color: white;
     font-weight: 600;
     text-transform: uppercase;
     font-size: 14px;
     letter-spacing: 1px;
-    padding: 10px;
+    padding: 15px 10px;
     min-height: 50px;
+    border-bottom: 2px solid #A7FFEB;
+}
+
+/* Border radius untuk th pertama dan terakhir di baris pertama */
+thead tr:first-child th:first-child {
+    border-top-left-radius: 13px;
+}
+
+thead tr:first-child th:last-child {
+    border-top-right-radius: 13px;
+}
+
+tbody {
+    background-color: #FFFFFF;
+}
+
+/* Styling untuk tabel kosong */
+tbody:empty::after {
+    content: "Tidak ada data";
+    display: table-row;
+    text-align: center;
+    padding: 40px;
+    color: #999;
+    font-style: italic;
 }
 
 td {
     padding: 18px;
     text-align: center;
     border-bottom: 1px solid #f0f0f0;
-    color: variable(--text-color);
+    color: #333;
     transition: all .3s ease;
+    min-height: 60px;
+}
+
+/* Border radius untuk td pertama dan terakhir di baris terakhir */
+tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 13px;
+}
+
+tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 13px;
+}
+
+/* Hilangkan border-bottom pada baris terakhir */
+tbody tr:last-child td {
+    border-bottom: none;
 }
 
 tbody tr {
     cursor: pointer;
     transition: background-color 0.3s ease, transform 0.2s ease;
+    min-height: 60px;
 }
 
 tbody tr:hover {
@@ -309,6 +379,26 @@ td:last-child {
 
 tr:nth-child(2n) {
     background-color: white;
+}
+
+/* Pesan untuk tabel kosong */
+.empty-table-message {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+    font-style: italic;
+    font-size: 16px;
+}
+
+/* Styling untuk memastikan tabel tetap terlihat baik saat kosong */
+table:has(tbody:empty) {
+    min-height: 200px;
+}
+
+table tbody:empty::before {
+    content: "";
+    display: table-row;
+    height: 100px;
 }
 
 .aktif-dsh {
@@ -409,7 +499,7 @@ p {
 .tambah-universal {
     text-align: center;
     width: 100%;
-    margin-top: 30px;
+    margin: 30px 10px 0 10px;
 }
 
 .btun-tambah {
@@ -516,7 +606,7 @@ input:active {
 }
 
 .header-search .search-btn {
-    background: #2979ff;
+    background: #11998E;
     border: none;
     border-radius: 50%;
     width: 38px;
@@ -527,13 +617,13 @@ input:active {
     cursor: pointer;
     flex-shrink: 0;
     transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
-    box-shadow: 3px 3px 8px rgba(41, 121, 255, 0.4);
+    box-shadow: 3px 3px 8px rgba(167, 255, 235, 0.5);
 }
 
 .header-search .search-btn:hover {
-    background: #1565c0;
+    background: #0c4b3b;
     transform: scale(1.1);
-    box-shadow: 4px 4px 12px rgba(41, 121, 255, 0.55);
+    box-shadow: 4px 4px 12px rgba(167, 255, 235, 0.6);
 }
 
 .header-search .search-btn:active {

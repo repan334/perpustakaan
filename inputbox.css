@@ -246,6 +246,46 @@
     }
 }
 
+/* ===== BACK LINK (untuk halaman edit) ===== */
+/*
+   Link "Kembali ke Semua Data" di bawah form edit.
+   Dibuat sebagai teks biasa yang halus agar tidak mengalahkan 
+   tombol utama (Simpan), tapi tetap mudah ditemukan.
+*/
+.input-box .back-link {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1B9C85;
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 1.5px solid #b2dfdb;
+    border-radius: 12px;
+    background-color: #f8fffe;
+    text-align: center;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+    /* Animasi masuk — muncul setelah tombol Simpan */
+    opacity: 0;
+    transform: translateY(15px);
+    animation: inputbox-child-fade 0.6s ease-out forwards;
+    animation-delay: 1.6s;
+}
+
+.input-box .back-link:hover {
+    background-color: #1B9C85;
+    color: #ffffff;
+    border-color: #1B9C85;
+    box-shadow: 0 4px 15px rgba(17, 153, 142, 0.3);
+    transform: translateY(-2px);
+}
+
+.input-box .back-link:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(17, 153, 142, 0.2);
+}
+
 /* ===== RESPONSIVE — MOBILE ===== */
 /*
    Di layar kecil (< 768px), padding dikurangi agar form tidak terlalu sempit.

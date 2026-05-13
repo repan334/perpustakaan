@@ -44,7 +44,7 @@ include "koneksi.php";
                 <label>ID_Pengunjung</label>
                 <input type="number" id="tambah" name="id_pengunjung" required><br>
 
-                <label>ISBN</label>
+                <label>Judul Buku</label>
                 <select id="isbn" name="isbn" required>
                     <option value=""> Pilih Judul Buku </option>
                     <?php

@@ -1,6 +1,6 @@
 <?php
 session_start();
-if (!isset($_SESSION['Login']) || $_SESSION['Login'] !== true || !in_array($_SESSION['Level'], ['Admin','Petugas'])) {
+if (!isset($_SESSION['Login']) || $_SESSION['Login'] !== true || !in_array($_SESSION['Level'], ['Admin','Pegawai'])) {
     header("Location: index.php");
     exit;
 }
@@ -36,17 +36,22 @@ if (!isset($_SESSION['Login']) || $_SESSION['Login'] !== true || !in_array($_SES
             <h5>Berikut adalah informasi seputar pengunjung</h5>
         </div>
         <h3 class="pe">Riwayat Pengunjung</h3>
-         <table class="tabel">
-        <tr>
-            <th class="head">ID Pengunjung</th>
-            <th>Nama</th>
-            <th>Kelas</th>
-            <th>Gender</th>
-            <th>Alamat</th>
-            <th>No.Telf</th>
-            <th>Informasi Waktu</th>
-            <th>Aksi</th>
-        </tr>
+        <wrapper>
+        <table>
+        <thead>
+            <tr class="head">
+                <th>ID Pengunjung</th>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>Gender</th>
+                <th>Alamat</th>
+                <th>No.Telf</th>
+                <th>Informasi Waktu</th>
+                <th>Level</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
         <?php
             $connect = mysqli_connect("localhost", "root", "", "perpus.repan");
                 $search = isset($_GET['search']) ? mysqli_real_escape_string($connect, trim($_GET['search'])) : '';
@@ -66,6 +71,7 @@ if (!isset($_SESSION['Login']) || $_SESSION['Login'] !== true || !in_array($_SES
         <td><?php echo $tampilkan['Alamat']; ?></td>
         <td><?php echo $tampilkan['No.Telf']; ?></td>
         <td><?php echo $tampilkan['Informasi_waktu']; ?></td>
+        <td><?php echo $tampilkan['level']; ?></td>
         <td class="edit">
         <a href="pengunjung_edit.php?id=<?php echo $tampilkan['ID_Anggota']; ?>">Edit</a>
         <a href="pengunjung_hapus.php?id=<?php echo $tampilkan['ID_Anggota']?>">Hapus</a>
@@ -74,8 +80,9 @@ if (!isset($_SESSION['Login']) || $_SESSION['Login'] !== true || !in_array($_SES
 <?php 
     }
 ?>
-    </table>
-    <main>
+        </tbody>
+        </table>
+    </wrapper>
     <div class="tambah-universal">
         <a href="pengunjung_tambah.php" class="btun-tambah">Tambah Pengunjung</a>
     </div>

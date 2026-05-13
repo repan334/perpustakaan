@@ -1,6 +1,6 @@
 <?php
 session_start();
-if (!isset($_SESSION['Login']) || $_SESSION['Login'] !== true || !in_array($_SESSION['Level'], ['Admin','Petugas'])) {
+if (!isset($_SESSION['Login']) || $_SESSION['Login'] !== true || !in_array($_SESSION['Level'], ['Admin','Pegawai'])) {
     header("Location: index.php");
     exit;
 }
@@ -49,16 +49,20 @@ $data = mysqli_query($koneksi, $query);
             <h5>Berikut adalah informasi riwayat peminjaman buku</h5>
         </div>
         <h3 class="pe">Tabel Riwayat Peminjaman</h3>
-    <wrapper>
-        <table class="tabel">
+        <wrapper>
+        <table>
+        <thead>
             <tr class="head">
-                <th>No</th> <th>Judul Buku</th>
+                <th>No</th>
+                <th>Judul Buku</th>
                 <th>Nama Peminjam</th>
                 <th>Tanggal pinjam</th>
                 <th>Tanggal kembali</th>
                 <th>Status</th>
                 <th>Aksi</th>
             </tr>
+        </thead>
+        <tbody>
             <?php
             $no = 1;
             while($tampil = mysqli_fetch_array($data)){
@@ -78,14 +82,13 @@ $data = mysqli_query($koneksi, $query);
 <?php
     }
 ?>
+        </tbody>
         </table>
-
+    </wrapper>
     <div class="tambah-universal">
         <a href="peminjaman_tambah.php" class="btun-tambah">Tambah Peminjam</a>
     </div>
-
     </main>
-    </wrapper>
 </div>
 <footer>
         &copy; 2025 reifan putra pratama<br>

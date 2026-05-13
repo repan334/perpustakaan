@@ -1,0 +1,180 @@
+/* === REGISTRASI OVERRIDES === */
+body { overflow-y: auto !important; }
+
+.card-3d {
+    width: 480px;
+    padding: 40px 38px 32px;
+}
+
+.card-header { margin-bottom: 24px; }
+
+.card-title { font-size: 1.7rem; }
+
+.card-subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+}
+
+/* Gender radio group */
+.gender-group {
+    display: flex;
+    gap: 16px;
+    margin-top: 4px;
+}
+
+.gender-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    user-select: none;
+    padding: 10px 20px;
+    border: 1.5px solid rgba(69,255,218,0.18);
+    border-radius: var(--radius-input);
+    background: rgba(69,255,218,0.03);
+    transition: all var(--transition-fast);
+    flex: 1;
+    justify-content: center;
+}
+
+.gender-option:hover {
+    border-color: rgba(69,255,218,0.4);
+    background: rgba(69,255,218,0.06);
+}
+
+.gender-option input[type="radio"] { display: none; }
+
+.gender-radio-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(69,255,218,0.4);
+    position: relative;
+    transition: all var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.gender-radio-dot::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal-primary);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform var(--transition-fast);
+}
+
+.gender-option input:checked ~ .gender-radio-dot {
+    border-color: var(--teal-primary);
+    box-shadow: 0 0 10px rgba(69,255,218,0.3);
+}
+
+.gender-option input:checked ~ .gender-radio-dot::after {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.gender-option input:checked ~ .gender-label-text {
+    color: var(--teal-primary);
+}
+
+.gender-label-text {
+    transition: color var(--transition-fast);
+}
+
+/* Field label inside form */
+.field-label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+/* Textarea for alamat */
+.form-textarea {
+    width: 100%;
+    min-height: 80px;
+    background: rgba(69,255,218,0.04);
+    border: 1.5px solid rgba(69,255,218,0.22);
+    border-radius: var(--radius-input);
+    padding: 14px 16px;
+    font-size: 0.95rem;
+    color: var(--teal-primary);
+    outline: none;
+    resize: vertical;
+    font-family: 'Poppins', sans-serif;
+    transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-textarea::placeholder {
+    color: rgba(69,255,218,0.35);
+}
+
+.form-textarea:focus {
+    background: rgba(69,255,218,0.08);
+    border-color: var(--teal-primary);
+    box-shadow: 0 0 0 3px rgba(69,255,218,0.15), 0 0 20px rgba(69,255,218,0.1);
+}
+
+/* Success alert */
+.success-alert {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(69,255,218,0.12);
+    border: 1px solid rgba(69,255,218,0.4);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    color: var(--teal-primary);
+    font-size: 0.85rem;
+    animation: slideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Login link */
+.login-link {
+    display: block;
+    text-align: center;
+    margin-top: 16px;
+    font-size: 0.83rem;
+    color: var(--text-secondary);
+}
+
+.login-link a {
+    color: var(--teal-primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: text-shadow var(--transition-fast);
+}
+
+.login-link a:hover {
+    text-shadow: 0 0 12px var(--teal-glow);
+}
+
+/* Input group spacing */
+.input-group { margin-bottom: 16px; }
+
+/* Field wrapper for non-icon inputs */
+.field-wrapper {
+    position: relative;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: slideUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Delay animation for each field */
+.field-wrapper:nth-child(1) { animation-delay: 0.35s; }
+.field-wrapper:nth-child(2) { animation-delay: 0.4s; }
+.field-wrapper:nth-child(3) { animation-delay: 0.45s; }
+.field-wrapper:nth-child(4) { animation-delay: 0.5s; }
+.field-wrapper:nth-child(5) { animation-delay: 0.55s; }
+.field-wrapper:nth-child(6) { animation-delay: 0.6s; }

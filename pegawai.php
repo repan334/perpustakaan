@@ -1,6 +1,6 @@
 <?php
 session_start();
-if (!isset($_SESSION['Login']) || $_SESSION['Login'] !== true || !in_array($_SESSION['Level'], ['Admin','Petugas'])) {
+if (!isset($_SESSION['Login']) || $_SESSION['Login'] !== true || !in_array($_SESSION['Level'], ['Admin','Pegawai'])) {
     header("Location: index.php");
     exit;
 }
@@ -37,18 +37,19 @@ if (!isset($_SESSION['Login']) || $_SESSION['Login'] !== true || !in_array($_SES
             <h5>Berikut adalah informasi seputar pegawai perpustakaan</h5>
         </div>
         <h3 class="pe">Informasi pegawai / pustakawan</h3>
-         <table class="table-container">
-    <thead>
-        <tr>
-            <th class="head">ID Pegawai</th>
-            <th>NIP</th>
-            <th>Nama</th>
-            <th>Alamat</th>
-            <th>Gender</th>
-            <th>Aksi</th>
-        </tr>
-    </thead>
-    <tbody>
+        <wrapper>
+        <table>
+        <thead>
+            <tr class="head">
+                <th>ID Pegawai</th>
+                <th>NIP</th>
+                <th>Nama</th>
+                <th>Alamat</th>
+                <th>Gender</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
         <?php
             $connect = mysqli_connect("localhost", "root", "", "perpus.repan");
             if(!$connect) {
@@ -74,12 +75,12 @@ if (!isset($_SESSION['Login']) || $_SESSION['Login'] !== true || !in_array($_SES
         <a href="pegawai_hapus.php?id=<?php echo $tampilkan['ID_Pegawai']?>">Hapus</a>
         </td>
     </tr>
-    </tbody>
 <?php 
     }
 ?>
-    </table>
-    <main>
+        </tbody>
+        </table>
+    </wrapper>
     <div class="tambah-universal">
         <a href="pegawai_tambah.php" class="btun-tambah">Tambah Pegawai</a>
     </div>

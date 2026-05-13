@@ -2,7 +2,7 @@
 ob_start();
 session_start();
 
-// Guard: harus login, dan levelnya bukan Admin/Petugas
+// Guard: harus login, dan levelnya bukan Admin/Pegawai
 if (!isset($_SESSION['Login']) || $_SESSION['Login'] !== true) {
     header("Location: index.php");
     exit;
@@ -38,6 +38,12 @@ if (isset($_SESSION['pesan'])) {
             box-shadow: 0 2px 12px rgba(0,0,0,0.10);
             max-width: 520px;
             margin: 20px auto;
+            /* Animasi kemunculan — sama seperti tabel */
+            opacity: 0;
+            animation: fade-out 1s ease-out forwards;
+            animation-delay: .3s;
+            filter: blur(5px);
+            transform: scale(0.8) translateY(30px);
         }
         .form-card h2 {
             margin-bottom: 22px;
@@ -162,9 +168,17 @@ if (isset($_SESSION['pesan'])) {
                 <!-- Tanggal Mulai Pinjam -->
                 <div class="form-group">
                     <label><i class="fas fa-calendar-alt" style="margin-right:5px;"></i>Tanggal Mulai Pinjam</label>
-                    <input type="date" name="tgl_mulai" required
+                    <input type="date" name="tgl_mulai" id="tgl_mulai" required
                            min="<?= date('Y-m-d') ?>"
                            value="<?= date('Y-m-d') ?>">
+                </div>
+
+                <!-- Tanggal Pengembalian Buku -->
+                <div class="form-group">
+                    <label><i class="fas fa-calendar-check" style="margin-right:5px;"></i>Tanggal Pengembalian</label>
+                    <input type="date" name="tgl_kembali" id="tgl_kembali" required
+                           min="<?= date('Y-m-d', strtotime('+1 day')) ?>"
+                           value="<?= date('Y-m-d', strtotime('+7 days')) ?>">
                 </div>
 
                 <!-- ID user dari session (hidden) -->
@@ -181,6 +195,34 @@ if (isset($_SESSION['pesan'])) {
 <footer>
     &copy; 2025 reifan putra pratama<br>
 </footer>
+<script>
+// Sinkronisasi tanggal pengembalian saat tanggal pinjam berubah
+document.getElementById('tgl_mulai').addEventListener('change', function() {
+    var mulai = new Date(this.value);
+    var kembaliInput = document.getElementById('tgl_kembali');
+
+    // Min pengembalian = mulai + 1 hari
+    var minKembali = new Date(mulai);
+    minKembali.setDate(minKembali.getDate() + 1);
+
+    // Default pengembalian = mulai + 7 hari
+    var defaultKembali = new Date(mulai);
+    defaultKembali.setDate(defaultKembali.getDate() + 7);
+
+    var formatDate = function(d) {
+        var mm = ('0' + (d.getMonth() + 1)).slice(-2);
+        var dd = ('0' + d.getDate()).slice(-2);
+        return d.getFullYear() + '-' + mm + '-' + dd;
+    };
+
+    kembaliInput.min = formatDate(minKembali);
+
+    // Jika tanggal kembali saat ini lebih awal dari min baru, reset ke default
+    if (!kembaliInput.value || kembaliInput.value < formatDate(minKembali)) {
+        kembaliInput.value = formatDate(defaultKembali);
+    }
+});
+</script>
 </body>
 </html>
 <?php ob_end_flush(); ?>

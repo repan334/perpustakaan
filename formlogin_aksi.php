@@ -21,7 +21,7 @@ if ($result && mysqli_num_rows($result) == 1) {
     // redirect berdasarkan level
     if ($user['Level'] == 'Admin') {
         header("Location: dashboard.php");
-    } elseif ($user['Level'] == 'Petugas') {
+    } elseif ($user['Level'] == 'Pegawai') {
         header("Location: dashboard_petugas.php");
     } else {
         header("Location: dashboard_peminjam.php");
