@@ -1,0 +1,85 @@
+/* ============================================================
+ * form-peminjaman.css — Styles untuk form transaksi peminjaman
+ * Digunakan oleh: form_peminjaman.php
+ * ============================================================ */
+
+/* ── Form Card ───────────────────────────────────────────── */
+.form-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 30px 35px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+    max-width: 520px;
+    margin: 20px auto;
+    /* Animasi kemunculan */
+    opacity: 0;
+    animation: fade-out 1s ease-out forwards;
+    animation-delay: .3s;
+    filter: blur(5px);
+    transform: scale(0.8) translateY(30px);
+}
+.form-card h2 {
+    margin-bottom: 22px;
+    color: #2d3a5e;
+    font-size: 1.3rem;
+}
+
+/* ── Form Group ──────────────────────────────────────────── */
+.form-group {
+    margin-bottom: 18px;
+}
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #444;
+    font-size: 0.95rem;
+}
+.form-group select,
+.form-group input[type="date"] {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid #cdd5e0;
+    border-radius: 6px;
+    font-size: 0.97rem;
+    background: #f8fafc;
+    color: #333;
+    transition: border 0.2s;
+    box-sizing: border-box;
+}
+.form-group select:focus,
+.form-group input[type="date"]:focus {
+    border-color: #4f7cff;
+    outline: none;
+    background: #fff;
+}
+
+/* ── Tombol Simpan ───────────────────────────────────────── */
+.btn-simpan {
+    width: 100%;
+    padding: 11px;
+    background: linear-gradient(90deg, #4f7cff, #36b0f7);
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    margin-top: 6px;
+}
+.btn-simpan:hover { opacity: 0.88; }
+
+/* ── Alert Pesan ─────────────────────────────────────────── */
+.alert-success {
+    background: #d4edda; color: #155724;
+    border: 1px solid #c3e6cb;
+    border-radius: 6px; padding: 10px 14px;
+    margin-bottom: 16px; font-size: 0.95rem;
+}
+.alert-error {
+    background: #f8d7da; color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 6px; padding: 10px 14px;
+    margin-bottom: 16px; font-size: 0.95rem;
+}
